@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg` },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Vânia Raskopf", jobTitle: "Enfermeira", description: "Enfermeira graduada com 13 anos de experiência profissional como técnica de enfermagem.", email: "mailto:vaniaraskopf.vr@gmail.com", telephone: "+55 51 99887-7333", address: { "@type": "PostalAddress", addressLocality: "Canela", addressRegion: "RS", addressCountry: "BR" }, alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade La Salle" }, sameAs: ["https://www.linkedin.com/in/v%C3%A2nia-raskopf-9698b81b7/"] }).replace(/</g, "\\u003c") }} /></body>

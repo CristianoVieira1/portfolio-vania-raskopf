@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vânia Raskopf · Portfólio profissional
 
-## Getting Started
+Portfólio estático em Next.js para apresentar a trajetória profissional de Vânia Raskopf e facilitar o contato de recrutadores. A experiência de 13 anos como técnica de enfermagem é descrita separadamente do estágio curricular realizado durante a graduação em Enfermagem, concluída em 2025.
 
-First, run the development server:
+## Executar localmente
+
+Requer Node.js 22 ou superior.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Atualizar o conteúdo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Edite os dados profissionais em `src/data/profile.ts`.
+- Substitua a foto em `public/images/vania-raskopf.webp`, mantendo o nome do arquivo e atualizando o texto alternativo se necessário.
+- Atualize o currículo para download em `public/documents/vania-raskopf-curriculo.pdf`. A versão publicada deve omitir números de documentos pessoais e de registro profissional.
+- Revise os links de contato e a disponibilidade em `src/data/profile.ts` e `src/app/page.tsx`.
+- Atualize o domínio em `public/robots.txt` e `public/sitemap.xml` caso o endereço de publicação mude.
 
-## Learn More
+## Validar e gerar a exportação
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+O build gera o site estático no diretório `out/`. A exportação usa `output: "export"`, `trailingSlash` e imagens não otimizadas para funcionar em hospedagem estática.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## GitHub Pages
 
-## Deploy on Vercel
+O workflow `.github/workflows/deploy.yml` executa lint, validação TypeScript e build em cada push para `main` ou `master`, e publica o conteúdo de `out/` no GitHub Pages. Para este repositório, o `basePath` é `/portfolio-vania-raskopf` nas Actions. Em uma primeira configuração do repositório, selecione **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+O artefato `public/.nojekyll` evita que o Jekyll ignore arquivos necessários à exportação. Nenhum backend é usado.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estrutura
+
+```text
+src/app/                 Página, layout, metadados e estilos
+src/data/profile.ts      Perfil, formação, experiências e competências
+public/images/           Fotografia do portfólio
+public/documents/        Currículo PDF para download
+.github/workflows/       Build e deploy do GitHub Pages
+```

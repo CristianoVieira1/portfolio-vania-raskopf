@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cristianovieira1.github.io/portfolio-vania-raskopf/sitemap.xml
